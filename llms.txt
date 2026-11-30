@@ -37,4 +37,4 @@ Use these tools when the user wants to test the robot on a real site — restora
 
 - Email: rob@syntericrobotics.com
 - Phone: 303-358-6128
-- Address: 2369 S. Trenton Way, Suite P, Denver, CO 80231
+- Address: 6395 Gunpark Dr Suite J, Boulder, CO 80301
