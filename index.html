@@ -39,7 +39,16 @@ a:hover { color:#2D54F0; }
 img { display:block; }
 @keyframes heroDrift { from { transform:scale(1.06) } to { transform:scale(1.16) } }
 @keyframes dot { 0%,100% { opacity:1 } 50% { opacity:.15 } }
-@media (max-width: 599px) { header nav a[href^="#"] { display:none; } }
+/* The five-item nav needs about 660px, so the section anchors hide below 680px */
+@media (max-width: 679px) { header nav a[href^="#"] { display:none; } }
+@media (max-width: 599px) {
+  /* CAREERS and REQUEST ACCESS share one line with the wordmark; tighten spacing so they fit */
+  header > div, header nav { gap:12px !important; }
+  header > div { flex-wrap:wrap; }  /* under ~360px the nav drops to its own row rather than clipping */
+  header nav { margin-left:auto; }
+  header nav a { letter-spacing:0.12em !important; white-space:nowrap; }
+  header nav a[href="./request-access/"] { padding-left:10px !important; padding-right:10px !important; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
 </style>
 </helmet>
@@ -70,6 +79,7 @@ img { display:block; }
         <a href="#platform" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#AEB4BD;padding-bottom:2px;border-bottom:1px solid transparent" style-hover="color:#F4F3F0;border-bottom:1px solid #2D54F0">PLATFORM</a>
         <a href="#field" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#AEB4BD;padding-bottom:2px;border-bottom:1px solid transparent" style-hover="color:#F4F3F0;border-bottom:1px solid #2D54F0">FIELD</a>
         <a href="#company" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#AEB4BD;padding-bottom:2px;border-bottom:1px solid transparent" style-hover="color:#F4F3F0;border-bottom:1px solid #2D54F0">COMPANY</a>
+        <a href="./careers/" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;color:#AEB4BD;padding-bottom:2px;border-bottom:1px solid transparent" style-hover="color:#F4F3F0;border-bottom:1px solid #2D54F0">CAREERS</a>
         <a href="./request-access/" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.18em;white-space:nowrap;padding:11px 18px;background:{{ ctaBg }};color:{{ ctaFg }};border:1px solid {{ ctaBorder }};transition:background 200ms ease,color 200ms ease" style-hover="background:#2D54F0;color:#F4F3F0;border:1px solid #2D54F0">REQUEST ACCESS</a>
       </nav>
     </div>

@@ -75,6 +75,10 @@ with React. Consequences worth knowing:
   - The **only** intentional absolute URLs are `og:url` and `og:image`, because OG
     crawlers do not reliably resolve relative URLs. Both are flagged in-file and must be
     updated whenever the canonical domain changes.
+- **The homepage header is tight.** Section anchors (`href="#…"`) hide below 680px. Below
+  600px spacing tightens so CAREERS and REQUEST ACCESS share one line with the wordmark
+  (checked at 360px and 375px); narrower screens wrap the nav instead of clipping it.
+  Re-measure if you add a nav item or lengthen a label.
 - **No build step.** Files are committed exactly as served.
 - **`.nojekyll` stays at root.** Without it Jekyll ignores any path starting with an
   underscore — which would silently delete the entire `_ds/` directory, including React.
@@ -100,8 +104,9 @@ role: append one entry there (`title`, `tag`, `slug`) and create
 `careers/<slug>/index.html` by copying an existing posting. Each posting's apply form
 goes to the same recipient (`rob@syntericrobotics.com`) with its own `_subject`, a
 `role` field, and an empty `_honey` honeypot (FormSubmit discards submissions where
-it's filled). There is no `_captcha` or `_next` field. The footer CAREERS link is on
-every page; it is deliberately not in the header nav.
+it's filled). There is no `_captcha` or `_next` field. CAREERS is in the homepage header
+nav (between COMPANY and REQUEST ACCESS) and in every footer; the other pages have only the
+wordmark and a back link in their header.
 
 Career applications attach a resume, so they do **not** use the JSON AJAX call
 above. FormSubmit's documented file upload is a normal form POST:
@@ -111,7 +116,7 @@ limit is 10 MB combined per submission; files are emailed and not stored. The
 AJAX endpoint only documents a JSON body, which cannot carry the file — don't
 switch these forms back to `fetch` + `JSON.stringify`. A valid form is allowed
 to submit natively. Client checks: `required` on name, email, resume, and the
-`notes` textarea, plus `setCustomValidity` for a blank note, a non-PDF/Word
+`notes` textarea (the CTO and Head of Robotics postings also require the robot link), plus `setCustomValidity` for a blank note, a non-PDF/Word
 file, and files over 10 MB. `/request-access/` stays on the AJAX endpoint; it
 does not take a file.
 
