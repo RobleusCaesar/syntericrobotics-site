@@ -28,11 +28,24 @@ gh api repos/RobleusCaesar/syntericrobotics-site/pages/builds/latest --jq '.stat
 ```
 index.html                     Landing page          -> /
 request-access/index.html      Pilot request form    -> /request-access/
+pilot-program/                 Pilot explainer       -> /pilot-program/
+crawl-space-inspection-robot/  Crawl-space landing   -> /crawl-space-inspection-robot/
+attic-inspection-robot/        Attic landing         -> /attic-inspection-robot/
+termite-inspection-robot/      Termite landing       -> /termite-inspection-robot/
+home-inspector-robot/          Home-inspector landing-> /home-inspector-robot/
+water-damage-mold-crawl-space-inspection/
+                               Water/mold landing    -> /water-damage-mold-crawl-space-inspection/
+robots.txt                     Crawler rules         -> /robots.txt
+sitemap.xml                    Public page list      -> /sitemap.xml
 llms.txt                       Agent discovery brief -> /llms.txt
 .well-known/mcp.json           MCP manifest          -> /.well-known/mcp.json
 agents/index.html              Agent contact         -> /agents/
 careers/index.html             Open roles            -> /careers/
 careers/<slug>/index.html      One page per posting  -> /careers/<slug>/
+attribution.js                 First-touch lead source (every page)
+pilot-form.js                  Pilot forms -> FormSubmit AJAX
+apply-form.js                  Career form checks (multipart POST)
+site.css                       Static-page styles
 support.js                     Claude Design runtime (generated — do not edit)
 _ds/
   react.production.min.js      Self-hosted React 18.3.1 UMD
@@ -47,14 +60,20 @@ Agent discovery paths: `/llms.txt`, `/.well-known/mcp.json`, and `/agents/`.
 
 ## How the pages work
 
-These are **not** hand-written HTML. They are Claude Design exports: `support.js` is a
-client-side runtime that reads the `<x-dc>` template, the `{{ }}` bindings, the
-`sc-if` / `sc-for` elements and the `DCLogic` class in each page, and renders the result
-with React. Consequences worth knowing:
+The homepage, careers pages, and `/agents/` still use the Claude Design runtime: `support.js`
+reads the `<x-dc>` template and renders it with React. The vertical landing pages and
+`/request-access/` are ordinary static HTML plus `site.css`. They do not load the runtime.
 
-- **The page is blank until JavaScript runs.** There is no server-side or pre-rendered
-  HTML. Crawlers that don't execute JS see an empty shell — which is why the `<title>`,
-  meta description and Open Graph tags live in a real `<head>`, not inside the template.
+Consequences worth knowing:
+
+- **Visible copy is real HTML.** There are no `{{ }}` placeholders in the files. A crawler
+  that does not run JavaScript still gets the headings, body, specs, FAQs, and forms.
+  Page CSS lives in `<head>` (not only inside the old `<helmet>` block), and `x-dc` is
+  `display: block` until `support.js` hides and replaces it. `<title>`, the meta description,
+  canonical, Open Graph, Twitter, and JSON-LD all live in the real `<head>`.
+- **Homepage motion is progressive.** Scroll state and the telemetry line are updated from
+  `componentDidMount` against elements that already have real text. Reduced motion leaves
+  the static readout in place.
 - **`loading="lazy"` does not work here.** The runtime applies `loading` after `src`,
   which leaves images permanently deferred — they never load, even scrolled into view.
   Verified in-browser. Don't re-add it. WebP conversion already cut images ~92%, so
@@ -76,37 +95,46 @@ with React. Consequences worth knowing:
     crawlers do not reliably resolve relative URLs. Both are flagged in-file and must be
     updated whenever the canonical domain changes.
 - **The homepage header is tight.** Section anchors (`href="#…"`) hide below 680px. Below
-  600px spacing tightens so CAREERS and REQUEST ACCESS share one line with the wordmark
-  (checked at 360px and 375px); narrower screens wrap the nav instead of clipping it.
-  Re-measure if you add a nav item or lengthen a label.
+  600px spacing tightens so PILOTS, CAREERS, and REQUEST ACCESS share one line with the
+  wordmark; narrower screens wrap the nav instead of clipping it. Re-measure if you add
+  a nav item or lengthen a label. The vertical pages are linked from PILOTS, the
+  homepage inspection grid, and the footer on every page.
 - **No build step.** Files are committed exactly as served.
 - **`.nojekyll` stays at root.** Without it Jekyll ignores any path starting with an
   underscore — which would silently delete the entire `_ds/` directory, including React.
 
 ## Form backend
 
-`/request-access/` posts to **FormSubmit.co** (no account required):
+`/request-access/` and every vertical landing page post to **FormSubmit.co** (no account required):
 
 - `POST https://formsubmit.co/ajax/<recipient>` with `Content-Type: application/json`
-  and `Accept: application/json`. The recipient is set in `request-access/index.html`.
-- Payload is the six form fields plus `_subject: "Synteric pilot request"` and a
-  `markets` string. **The MARKETS buttons are component state, not form inputs** — they
-  are serialized explicitly. If you touch the form, keep that or market data is lost
-  silently on every lead.
+  and `Accept: application/json`. The recipient is `rob@syntericrobotics.com`, set as the
+  form `action` and again in `pilot-form.js`. Without JavaScript the form still POSTs
+  natively to that action.
+- Required fields are name, email, and company. Role, locations, spaces, markets, and
+  "How did you hear about us?" stay on the form and are optional.
+- **Markets are checkboxes** named `markets`. `pilot-form.js` joins the checked values
+  into one `markets` string on the JSON payload. If you touch the form, keep that or
+  market data is lost on the AJAX path.
+- Hidden attribution fields (`initial_referrer`, `landing_page`, `submission_page`,
+  `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`, `first_visit_at`)
+  are filled on submit from `attribution.js`. First touch is stored in `localStorage`
+  (`synteric_attr_v1`) and copied into `sessionStorage` on the first pageview of a
+  session. It is not overwritten later. `submission_page` is the URL at submit time.
+- Also sent: `_subject: "Synteric pilot request"`, a `page` label, and an empty `_honey`
+  honeypot. No `_captcha` and no `_next`.
 - Success is FormSubmit's JSON `success: "true"` (a *string*, not a boolean). Anything
   else shows the error state and leaves the form up for retry.
-- Double-submit is guarded by a `sending` flag.
+- Double-submit is guarded by a `data-sending` flag.
 
 ### Careers
 
-`/careers/` renders its list from the `ROLES` array in `careers/index.html`. To add a
-role: append one entry there (`title`, `tag`, `slug`) and create
-`careers/<slug>/index.html` by copying an existing posting. Each posting's apply form
-goes to the same recipient (`rob@syntericrobotics.com`) with its own `_subject`, a
-`role` field, and an empty `_honey` honeypot (FormSubmit discards submissions where
-it's filled). There is no `_captcha` or `_next` field. CAREERS is in the homepage header
-nav (between COMPANY and REQUEST ACCESS) and in every footer; the other pages have only the
-wordmark and a back link in their header.
+`/careers/` lists roles as ordinary links in `careers/index.html`. To add a role: add
+the link there and create `careers/<slug>/index.html` by copying an existing posting.
+Each posting's apply form goes to the same recipient (`rob@syntericrobotics.com`) with
+its own `_subject`, a `role` field, and an empty `_honey` honeypot (FormSubmit discards
+submissions where it's filled). There is no `_captcha` or `_next` field. CAREERS is in
+the homepage header (after PILOTS) and in every footer. Job pages link back to the list.
 
 Career applications attach a resume, so they do **not** use the JSON AJAX call
 above. FormSubmit's documented file upload is a normal form POST:
@@ -130,9 +158,9 @@ email; that first one is never delivered. Sequence:
 3. Submit again → this one actually lands.
 
 **Recipient alias — outstanding.** After activation FormSubmit issues a random alias for
-the address. Swap the raw email in `request-access/index.html` for that alias and push,
-so the address isn't sitting in public page source for scrapers. Until that swap the
-plain address is visible in the deployed HTML.
+the address. Swap the raw email in `pilot-form.js`, `apply-form.js`, and every form
+`action` for that alias and push, so the address isn't sitting in public page source
+for scrapers. Until that swap the plain address is visible in the deployed HTML.
 
 ## Roadmap
 
@@ -169,9 +197,9 @@ export, or every change since import is lost.
 
 ### Outstanding
 
-- **FormSubmit activation for `rob@syntericrobotics.com`.** Both forms (request-access and
-  the careers posting) moved to this address. FormSubmit treats it as new: the first
-  submission only triggers a confirmation email to that inbox. Click the link, then resubmit.
-- **FormSubmit recipient alias.** The form still posts to the plain address rather than the
+- **FormSubmit activation for `rob@syntericrobotics.com`.** Pilot forms and career
+  applications post to this address. FormSubmit treats a new address as unconfirmed: the
+  first submission only triggers a confirmation email. Click the link, then resubmit.
+- **FormSubmit recipient alias.** The forms still post to the plain address rather than the
   random alias FormSubmit issues after activation, so the address is readable in deployed
-  page source. Swap it in `request-access/index.html` and push.
+  page source. Swap it in `pilot-form.js`, `apply-form.js`, and the form `action`s, then push.
