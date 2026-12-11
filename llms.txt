@@ -1,6 +1,6 @@
 # Synteric Robotics
 
-> A 30 cm autonomous legged robot for crawl spaces, attics, and other spaces people should not enter. Dropped at the hatch; runs offline on an onboard computer for about 40 minutes. Cameras plus moisture, humidity, oxygen, gas, and radon sensors. Based in Denver, Colorado. Pilot-stage; not a retail product for sale.
+> A 30 cm autonomous legged robot for crawl spaces, attics, and other spaces people should not enter. Dropped at the hatch; runs offline on an onboard computer for about 40 minutes. Cameras plus moisture, humidity, oxygen, gas, and radon sensors. Based in Boulder, Colorado. Pilot-stage; not a retail product for sale.
 
 Two separate paths. Do not mix them.
 
@@ -31,6 +31,14 @@ Use these tools when the user wants to test the robot on a real site — restora
 ## Pages
 
 - [Home](https://syntericrobotics.com/): Product story and field-pilot posture.
+- [Pilot program](https://syntericrobotics.com/pilot-program/): What a field pilot is, and the request form. Not a purchase.
+- [Request access](https://syntericrobotics.com/request-access/): The same pilot request form.
+- [Crawl space inspection robot](https://syntericrobotics.com/crawl-space-inspection-robot/): Crawl-space mission, mapping, and what the pilot does not claim.
+- [Attic inspection robot](https://syntericrobotics.com/attic-inspection-robot/): Attic mission. No published temperature rating.
+- [Termite inspection](https://syntericrobotics.com/termite-inspection-robot/): Crawl documentation for inspectors. Does not identify termites.
+- [Home inspectors](https://syntericrobotics.com/home-inspector-robot/): Crawl and attic documentation. Does not write the inspection report.
+- [Water damage and mold](https://syntericrobotics.com/water-damage-mold-crawl-space-inspection/): Moisture, humidity, and imagery in wet crawls. Does not identify mold.
+- [Careers](https://syntericrobotics.com/careers/): Open roles.
 - [Agent contact](https://syntericrobotics.com/agents/): How agents use the investor and pilot tools.
 
 ## Contact (humans)

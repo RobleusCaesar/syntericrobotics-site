@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attic inspection robot — Synteric Robotics</title>
+<meta name="description" content="A 30 cm autonomous attic inspection robot. It walks attic spaces people shouldn&#x27;t have to work in and returns a mapped, time-stamped photo record. Pilot stage.">
+<link rel="canonical" href="https://syntericrobotics.com/attic-inspection-robot/">
+<meta name="theme-color" content="#0E1116">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Synteric Robotics">
+<meta property="og:title" content="Attic inspection robot — Synteric Robotics">
+<meta property="og:description" content="A 30 cm autonomous attic inspection robot. It walks attic spaces people shouldn&#x27;t have to work in and returns a mapped, time-stamped photo record. Pilot stage.">
+<meta property="og:url" content="https://syntericrobotics.com/attic-inspection-robot/">
+<meta property="og:image" content="https://syntericrobotics.com/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Synteric Robotics">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Attic inspection robot — Synteric Robotics">
+<meta name="twitter:description" content="A 30 cm autonomous attic inspection robot. It walks attic spaces people shouldn&#x27;t have to work in and returns a mapped, time-stamped photo record. Pilot stage.">
+<meta name="twitter:image" content="https://syntericrobotics.com/img/og-card.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://syntericrobotics.com/#organization",
+      "name": "Synteric Robotics",
+      "url": "https://syntericrobotics.com/",
+      "logo": "https://syntericrobotics.com/favicon-32.png",
+      "email": "rob@syntericrobotics.com",
+      "telephone": "+1-303-358-6128",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "6395 Gunpark Dr Suite J",
+        "addressLocality": "Boulder",
+        "addressRegion": "CO",
+        "postalCode": "80301",
+        "addressCountry": "US"
+      }
+    },
+    {
+      "@type": "Product",
+      "@id": "https://syntericrobotics.com/#robot",
+      "name": "Synteric autonomous inspection robot",
+      "brand": {
+        "@type": "Brand",
+        "name": "Synteric Robotics"
+      },
+      "manufacturer": {
+        "@id": "https://syntericrobotics.com/#organization"
+      },
+      "image": "https://syntericrobotics.com/img/og-card.jpg",
+      "category": "Autonomous inspection robot",
+      "description": "A 30 cm autonomous legged robot for crawl spaces and attics. Dropped at the hatch, it runs offline on an onboard computer for about 40 minutes. Cameras plus moisture, humidity, oxygen, gas, and radon screening. Pilot stage; not a retail product for sale.",
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Chassis",
+          "value": "30 cm class"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Locomotion",
+          "value": "Legged, shape-adaptive"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Navigation",
+          "value": "Autonomous, no human pilot required"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Runtime",
+          "value": "About 40 minutes"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Sensors",
+          "value": "Cameras, moisture, humidity, oxygen, gas, radon screening"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Compute",
+          "value": "Fully on-device, works offline"
+        }
+      ],
+      "url": "https://syntericrobotics.com/attic-inspection-robot/"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can it inspect an attic I don't want a person in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You set the unit at the opening and it walks the attic on its own. Summer attics reach temperatures no one should work in, which is why the machine goes. We don't publish an operating-temperature rating."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it map the attic and take photos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The output is a mapped, time-stamped record with camera imagery, plus moisture, humidity, oxygen, gas, and radon-screening readings logged on the run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will it walk joists and insulation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The platform is legged and shape-adaptive, for spaces with uneven footing, gaps, and debris, including attics. We don't publish a claim about every insulation type or every truss layout. A pilot on your houses is how that gets answered."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does an attic take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Runtime is about 40 minutes. We don't publish a speed or a coverage rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I drive it from a controller?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. There is no controller, cable, or signal required. It plans its own path on the onboard computer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It is a field pilot for restoration and inspection operators, not a retail product."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<div class="page">
+<header class="bar">
+  <div class="bar-inner">
+    <a class="brand" href="../"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="10.6" stroke="#F4F3F0" stroke-width="1"></circle>
+          <g stroke="#F4F3F0" stroke-width="1" stroke-linecap="square">
+            <path d="M12 1.4 L20.4 6.3"></path>
+            <path d="M12 1.4 L20.4 6.3" transform="rotate(60 12 12)"></path>
+            <path d="M12 1.4 L20.4 6.3" transform="rotate(120 12 12)"></path>
+            <path d="M12 1.4 L20.4 6.3" transform="rotate(180 12 12)"></path>
+            <path d="M12 1.4 L20.4 6.3" transform="rotate(240 12 12)"></path>
+            <path d="M12 1.4 L20.4 6.3" transform="rotate(300 12 12)"></path>
+          </g>
+          <circle cx="12" cy="12" r="2.1" fill="#F4F3F0"></circle>
+        </svg>
+      <span class="brand-lockup"><span class="brand-name">Synteric</span><span class="brand-kicker">ROBOTICS</span></span>
+    </a>
+    <nav class="bar-nav" aria-label="Primary">
+      <a href="../pilot-program/">PILOTS</a>
+      <a href="../careers/">CAREERS</a>
+      <a class="nav-cta" href="#request">REQUEST ACCESS</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <header class="wrap hero">
+    <p class="eyebrow">ATTICS</p>
+    <h1>Attic inspection robot.</h1>
+    <p class="lede">Summer attics reach temperatures no one should work in. This is a 30-centimeter autonomous legged robot you set at the opening. It walks the attic on its own and brings back a mapped, time-stamped record.</p>
+    <div class="btn-row"><a class="btn" href="#request">REQUEST ACCESS</a></div>
+  </header>
+  
+<figure class="wrap figure">
+  <div class="figure-frame">
+    <img src="../img/attic.webp" alt="The robot on attic joists between insulation batts, lit by a single gable vent" style="object-position:62% 58%">
+    <figcaption>ATTIC · SEND THE MACHINE · 30 CM CLASS</figcaption>
+  </div>
+</figure>
+  <div class="wrap section copy">
+    <h2>Send the machine.</h2>
+<p>The attic card on the homepage is blunt on purpose. Heat, tight clearance, and footing nobody wants to trust for an hour. The robot is the thing you send instead of a person. We don't publish an operating-temperature rating, and we won't invent one here.</p>
+<h2>What you get back.</h2>
+<p>A mapped, time-stamped record. Cameras log imagery as it goes. Onboard sensors log moisture, humidity, oxygen, gas, and radon screening. There is no thermal camera in that sensor list, so this page doesn't claim a heat map of the roof. The point of the record is documentation your office can use — photos tied to where they were taken.</p>
+<h2>Joists, insulation, and everything that isn't a floor.</h2>
+<p>The platform is legged and shape-adaptive. It compresses to pass gaps narrower than itself. Attics are part of the mission alongside <a href="../crawl-space-inspection-robot/">crawl spaces</a>. We don't claim it handles every insulation type or every truss. That's a question for a pilot on your actual houses, not a spec-sheet promise.</p>
+<h2>Nobody is on a remote.</h2>
+<p>Set it at the opening. No controller, no cable, no signal required. It reads the terrain and plans its own path on the onboard computer. A remote-control crawler still needs a driver. This doesn't. We don't publish a head-to-head against any particular machine.</p>
+<div class="steps">
+  <div><p class="k">01 DEPLOY</p><p>Set the unit at the opening. No controller, no cable, no signal required.</p></div>
+  <div><p class="k">02 INSPECT</p><p>It walks the space on its own, over pipes, debris, and vapor barrier, logging moisture, air quality, and imagery as it goes.</p></div>
+  <div><p class="k">03 REPORT</p><p>Retrieve it and get a mapped, time-stamped record. Documentation your office and the insurer can actually use.</p></div>
+</div>
+<p>While it works, your technician is setting equipment, talking to the homeowner, or starting the next job.</p>
+<p>Home inspectors who need both the attic and the crawl: <a href="../home-inspector-robot/">home inspector robot</a>. The program itself: <a href="../pilot-program/">field pilots</a>.</p>
+    <h2>The robot</h2>
+<p>One platform, still in the pilot stage. Not a retail product. The same facts are on the <a href="../">homepage</a>.</p>
+<dl class="specs"><div><dt>CHASSIS</dt><dd>30 CM CLASS</dd></div><div><dt>LOCOMOTION</dt><dd>LEGGED · SHAPE-ADAPTIVE</dd></div><div><dt>LEGS</dt><dd>FIELD-SWAPPABLE · REPLACE A DAMAGED LEG ON SITE</dd></div><div><dt>NAVIGATION</dt><dd>AUTONOMOUS · NO HUMAN PILOT REQUIRED</dd></div><div><dt>SENSORS</dt><dd>MOISTURE · HUMIDITY · O₂ · GAS · RADON SCREENING</dd></div><div><dt>MISSION</dt><dd>40-MINUTE RUNTIME</dd></div><div><dt>OUTPUT</dt><dd>MAPPED, TIME-STAMPED RECORD</dd></div><div><dt>AI</dt><dd>EMBEDDED · READS TERRAIN, PLANS ITS OWN PATH</dd></div><div><dt>COMPUTE</dt><dd>FULLY ON-DEVICE · WORKS OFFLINE</dd></div><div><dt>ENCLOSURE</dt><dd>SEALED FOR WET, DIRTY SPACES</dd></div></dl>
+    <section class="faq" id="faq"><h2>Questions</h2><article><h3>Can it inspect an attic I don&#x27;t want a person in?</h3><p>You set the unit at the opening and it walks the attic on its own. Summer attics reach temperatures no one should work in, which is why the machine goes. We don&#x27;t publish an operating-temperature rating.</p></article><article><h3>Does it map the attic and take photos?</h3><p>Yes. The output is a mapped, time-stamped record with camera imagery, plus moisture, humidity, oxygen, gas, and radon-screening readings logged on the run.</p></article><article><h3>Will it walk joists and insulation?</h3><p>The platform is legged and shape-adaptive, for spaces with uneven footing, gaps, and debris, including attics. We don&#x27;t publish a claim about every insulation type or every truss layout. A pilot on your houses is how that gets answered.</p></article><article><h3>How long does an attic take?</h3><p>Runtime is about 40 minutes. We don&#x27;t publish a speed or a coverage rate.</p></article><article><h3>Do I drive it from a controller?</h3><p>No. There is no controller, cable, or signal required. It plans its own path on the onboard computer.</p></article><article><h3>Can I buy one?</h3><p>No. It is a field pilot for restoration and inspection operators, not a retail product.</p></article></section>
+    <nav class="related" aria-label="Related pages"><h2>Related</h2><ul><li><a href="../crawl-space-inspection-robot/">Crawl spaces <span>→</span></a></li><li><a href="../termite-inspection-robot/">Termite inspection <span>→</span></a></li><li><a href="../home-inspector-robot/">Home inspectors <span>→</span></a></li><li><a href="../water-damage-mold-crawl-space-inspection/">Water and mold <span>→</span></a></li><li><a href="../pilot-program/">Pilot program <span>→</span></a></li><li><a href="../request-access/">Full pilot request <span>→</span></a></li></ul></nav>
+  </div>
+  <section class="wrap form-block" id="request">
+  <p class="eyebrow">PILOT PROGRAM</p>
+  <h2 style="margin-top:0">Request access</h2>
+  <p>Name, email, and company are enough to start. A person on the field team reviews every request. This is not a purchase.</p>
+  <div class="form-success" data-form-success hidden tabindex="-1">
+    <span class="dot" aria-hidden="true"></span>
+    <p>RECEIVED. WE'LL BE IN TOUCH.</p>
+  </div>
+  <form class="pilot" data-pilot-form action="https://formsubmit.co/rob@syntericrobotics.com" method="POST">
+    <div class="fields">
+      <label class="field"><span>NAME</span><input name="name" type="text" autocomplete="name" required></label>
+      <label class="field"><span>COMPANY</span><input name="company" type="text" autocomplete="organization" required></label>
+      <label class="field"><span>ROLE</span><input name="role" type="text" autocomplete="organization-title"></label>
+      <label class="field"><span>EMAIL</span><input name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <fieldset class="markets">
+      <legend>MARKETS SERVED</legend>
+      <div class="pills"><label class="pill"><input type="checkbox" name="markets" value="WATER DAMAGE"><span>WATER DAMAGE</span></label><label class="pill"><input type="checkbox" name="markets" value="MOLD"><span>MOLD</span></label><label class="pill"><input type="checkbox" name="markets" value="FIRE DAMAGE"><span>FIRE DAMAGE</span></label><label class="pill"><input type="checkbox" name="markets" value="HOME INSPECTION"><span>HOME INSPECTION</span></label></div>
+    </fieldset>
+    <label class="field narrow-field"><span>NUMBER OF LOCATIONS</span><input name="locations" type="number" min="1" step="1" inputmode="numeric"></label>
+    <label class="field"><span>WHAT SPACES DO YOU DEAL WITH MOST?</span><textarea name="spaces" rows="4" placeholder="Attics we need documented without putting someone in the heat"></textarea></label>
+    <label class="field"><span>HOW DID YOU HEAR ABOUT US?</span>
+      <select name="hear_about">
+        <option value="">OPTIONAL</option>
+        <option>Search</option>
+        <option>Referral</option>
+        <option>LinkedIn</option>
+        <option>Industry event</option>
+        <option>Article or podcast</option>
+        <option>Other</option>
+      </select>
+    </label>
+    <input type="hidden" name="_subject" value="Synteric pilot request">
+    <input type="hidden" name="page" value="Attic inspection robot">
+    <input type="hidden" name="initial_referrer" value="">
+    <input type="hidden" name="landing_page" value="">
+    <input type="hidden" name="submission_page" value="">
+    <input type="hidden" name="utm_source" value="">
+    <input type="hidden" name="utm_medium" value="">
+    <input type="hidden" name="utm_campaign" value="">
+    <input type="hidden" name="utm_term" value="">
+    <input type="hidden" name="utm_content" value="">
+    <input type="hidden" name="first_visit_at" value="">
+    <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="btn-row">
+      <button class="btn" type="submit">REQUEST ACCESS</button>
+      <span class="form-note">RESPONSES REVIEWED BY THE FIELD TEAM</span>
+    </div>
+    <p class="form-error" data-form-error hidden></p>
+  </form>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-row">
+      <span class="brand-lockup"><span class="brand-name" style="font-size:16px">Synteric</span><span class="brand-kicker">ROBOTICS</span></span>
+      <span class="footer-meta">6395 GUNPARK DR SUITE J · BOULDER, CO 80301</span>
+      <a href="../agents/">AGENTS</a>
+      <a href="../careers/">CAREERS</a>
+      <a href="../request-access/">REQUEST ACCESS</a>
+      <span class="footer-meta">© 2026 SYNTERIC ROBOTICS</span>
+    </div>
+    <nav class="footer-links" aria-label="Use cases"><a href="../crawl-space-inspection-robot/">CRAWL SPACES</a><a href="../attic-inspection-robot/" aria-current="page">ATTICS</a><a href="../termite-inspection-robot/">TERMITE INSPECTION</a><a href="../home-inspector-robot/">HOME INSPECTORS</a><a href="../water-damage-mold-crawl-space-inspection/">WATER &amp; MOLD</a><a href="../pilot-program/">PILOT PROGRAM</a></nav>
+  </div>
+</footer>
+</div>
+<script src="../attribution.js"></script>
+<script src="../pilot-form.js"></script>
+</body>
+</html>
