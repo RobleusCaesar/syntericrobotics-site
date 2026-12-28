@@ -144,7 +144,7 @@ limit is 10 MB combined per submission; files are emailed and not stored. The
 AJAX endpoint only documents a JSON body, which cannot carry the file — don't
 switch these forms back to `fetch` + `JSON.stringify`. A valid form is allowed
 to submit natively. Client checks: `required` on name, email, resume, and the
-`notes` textarea (the CTO and Head of Robotics postings also require the robot link), plus `setCustomValidity` for a blank note, a non-PDF/Word
+`notes` textarea (the Head of Robotics posting also requires the robot link), plus `setCustomValidity` for a blank note, a non-PDF/Word
 file, and files over 10 MB. `/request-access/` stays on the AJAX endpoint; it
 does not take a file.
 
